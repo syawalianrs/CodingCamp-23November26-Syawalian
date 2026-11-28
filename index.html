@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense & Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-wrapper">
+
+      <!-- ── Header ── -->
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="logo">
+            <span class="logo-icon">💰</span>
+            <span class="logo-text">BudgetViz</span>
+          </div>
+          <p class="header-subtitle">Track your spending, stay on budget</p>
+        </div>
+      </header>
+
+      <!-- ── Main Grid ── -->
+      <main class="main-grid">
+
+        <!-- LEFT COLUMN -->
+        <section class="col-left">
+
+          <!-- Total Balance Card -->
+          <div class="card balance-card">
+            <p class="card-label">Total Expenses</p>
+            <h1 class="balance-amount" id="totalBalance">Rp 0</h1>
+            <div class="balance-stats" id="balanceStats">
+              <span class="stat-pill">0 transactions</span>
+            </div>
+          </div>
+
+          <!-- Add Transaction Form -->
+          <div class="card form-card">
+            <h2 class="card-title">Add Transaction</h2>
+            <form id="transactionForm" novalidate>
+              <div class="form-group">
+                <label for="itemName">Item Name</label>
+                <input
+                  type="text"
+                  id="itemName"
+                  placeholder="e.g. Lunch, Grab ride…"
+                  autocomplete="off"
+                />
+                <span class="field-error" id="nameError">Item name is required.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="amount">Amount (Rp)</label>
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="e.g. 25000"
+                  min="1"
+                />
+                <span class="field-error" id="amountError">Enter a valid amount.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category">
+                  <option value="">— Select category —</option>
+                  <option value="Food">🍔 Food</option>
+                  <option value="Transport">🚗 Transport</option>
+                  <option value="Fun">🎉 Fun</option>
+                </select>
+                <span class="field-error" id="categoryError">Please select a category.</span>
+              </div>
+
+              <button type="submit" class="btn-add">
+                <span class="btn-icon">+</span> Add Transaction
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN -->
+        <section class="col-right">
+
+          <!-- Pie Chart Card -->
+          <div class="card chart-card">
+            <h2 class="card-title">Spending by Category</h2>
+            <div class="chart-container">
+              <canvas id="spendingChart"></canvas>
+              <div class="chart-empty" id="chartEmpty">
+                <span>📊</span>
+                <p>No data yet. Add a transaction to see your chart.</p>
+              </div>
+            </div>
+            <!-- Legend -->
+            <div class="chart-legend" id="chartLegend"></div>
+          </div>
+
+          <!-- Transaction List Card -->
+          <div class="card list-card">
+            <div class="list-header">
+              <h2 class="card-title">Transactions</h2>
+              <span class="count-badge" id="txCount">0</span>
+            </div>
+            <ul class="transaction-list" id="transactionList">
+              <li class="list-empty" id="listEmpty">
+                <span>🧾</span>
+                <p>No transactions yet. Add one above!</p>
+              </li>
+            </ul>
+          </div>
+
+        </section>
+      </main>
+
+    </div><!-- /.app-wrapper -->
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
